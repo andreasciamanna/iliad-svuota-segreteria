@@ -45,11 +45,20 @@ Aggiunge il pulsante «Svuota segreteria» in basso a sinistra nella pagina dell
 
 Con Tampermonkey su Chrome può essere necessario attivare «Consenti script utente» nei dettagli dell'estensione.
 
-## Per evitare che la segreteria si riempia
+## Perché lo spam finisce in segreteria
 
-Se le chiamate che rifiuti finiscono in segreteria, puoi provare a digitare `##67#` sul telefono e premere il tasto di
-chiamata: toglie il trasferimento alla segreteria quando la linea è occupata. In quel caso nessuno potrà più lasciare un
-messaggio mentre sei al telefono.
+Quando il telefono riconosce una chiamata spam e la rifiuta senza squillare, per la rete è come se la linea fosse
+occupata: la chiamata passa in segreteria. La rete non distingue i due casi, quindi non si può escludere dalla
+segreteria solo le chiamate rifiutate.
+
+Si può però togliere il trasferimento per linea occupata, e con quello anche le chiamate rifiutate:
+
+1. Digita `*#67#`, premi il tasto di chiamata e annota il numero indicato: serve per tornare indietro.
+2. Digita `##67#` e premi il tasto di chiamata.
+
+Restano in segreteria le chiamate senza risposta e quelle a telefono spento o senza rete. Con l'avviso di chiamata
+attivo (si controlla con `*#43#`), anche chi ti chiama mentre sei al telefono, se non rispondi, finisce in segreteria.
+Per ripristinare: `**67*numero#`, con il numero annotato.
 
 ## Se smette di funzionare
 
