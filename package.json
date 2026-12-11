@@ -1,0 +1,10 @@
+{
+  "name": "iliad-svuota-segreteria",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test"
+  }
+}

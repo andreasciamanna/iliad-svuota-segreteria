@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iliad: svuota segreteria</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 18px/1.6 system-ui, sans-serif; max-width: 38rem; margin: 3rem auto; padding: 0 1.2rem; }
+  h1 { line-height: 1.2; }
+  .pulsante { display: inline-block; background: #c00; color: #fff; padding: 14px 24px; border-radius: 8px; font-weight: 700; text-decoration: none; cursor: grab; }
+  .riquadro { text-align: center; border: 2px dashed currentColor; border-radius: 12px; padding: 2rem 1rem; margin: 1.5rem 0; }
+  button { font: inherit; padding: 6px 14px; cursor: pointer; }
+  kbd { border: 1px solid; border-radius: 4px; padding: 0 .35em; font-size: .9em; }
+  small { opacity: .75; }
+</style>
+</head>
+<body>
+<h1>Svuota la segreteria Iliad con un clic</h1>
+<p>Il sito di Iliad fa eliminare i messaggi uno alla volta. Questo segnalibro li elimina tutti, dopo averti chiesto conferma.</p>
+
+<h2>Installazione (dal computer)</h2>
+<ol>
+  <li>Se non vedi la barra dei segnalibri, premi <kbd>Ctrl</kbd>+<kbd>Maiusc</kbd>+<kbd>B</kbd> (sul Mac <kbd>⌘</kbd>+<kbd>Maiusc</kbd>+<kbd>B</kbd>). Vale per Chrome, Edge, Brave e Firefox.</li>
+  <li><strong>Trascina</strong> il pulsante rosso qui sotto sulla barra dei segnalibri. Non cliccarlo: trascinalo.</li>
+</ol>
+<div class="riquadro"><a class="pulsante" id="segnalibro" href="javascript:(async%20function%20svuotaSegreteria()%20%7B%0A%20%20const%20PAGINA%20%3D%20%27%2Faccount%2Fsegreteria-telefonica%27%3B%0A%0A%20%20if%20(location.hostname%20!%3D%3D%20%27www.iliad.it%27%20%7C%7C%20location.pathname.replace(%2F%5C%2F%24%2F%2C%20%27%27)%20!%3D%3D%20PAGINA)%20%7B%0A%20%20%20%20if%20(confirm(%27Non%20sei%20sulla%20pagina%20della%20segreteria%20Iliad.%20Ci%20vado%20ora%3F%20Poi%20clicca%20di%20nuovo%20il%20segnalibro.%27))%20%7B%0A%20%20%20%20%20%20location.href%20%3D%20%27https%3A%2F%2Fwww.iliad.it%27%20%2B%20PAGINA%3B%0A%20%20%20%20%7D%0A%20%20%20%20return%3B%0A%20%20%7D%0A%0A%20%20if%20(window.svuotaInCorso)%20return%3B%0A%0A%20%20const%20messaggi%20%3D%20%5B...document.querySelectorAll(%27a%5Bdata-msg-id%5D%27)%5D%3B%0A%20%20if%20(!messaggi.length)%20return%20alert(%27Nessun%20messaggio%20da%20eliminare.%27)%3B%0A%0A%20%20const%20quanti%20%3D%20messaggi.length%20%3D%3D%3D%201%20%3F%20%27il%20messaggio%27%20%3A%20%27tutti%20i%20%27%20%2B%20messaggi.length%20%2B%20%27%20messaggi%27%3B%0A%20%20if%20(!confirm(%27Eliminare%20%27%20%2B%20quanti%20%2B%20%27%20della%20segreteria%3F%20Non%20si%20possono%20recuperare.%27))%20return%3B%0A%0A%20%20window.svuotaInCorso%20%3D%20true%3B%0A%20%20const%20avviso%20%3D%20document.createElement(%27div%27)%3B%0A%20%20avviso.style.cssText%20%3D%20%27position%3Afixed%3Btop%3A20px%3Bleft%3A20px%3Bright%3A20px%3Btext-align%3Acenter%3Bz-index%3A2147483647%3Bbackground%3Ablack%3Bcolor%3Awhite%3Bpadding%3A20px%3Bfont-size%3A22px%3Bborder-radius%3A10px%27%3B%0A%20%20document.body.appendChild(avviso)%3B%0A%0A%20%20let%20falliti%20%3D%200%3B%0A%20%20for%20(let%20i%20%3D%200%3B%20i%20%3C%20messaggi.length%3B%20i%2B%2B)%20%7B%0A%20%20%20%20avviso.textContent%20%3D%20%27Elimino%20il%20messaggio%20%27%20%2B%20(i%20%2B%201)%20%2B%20%27%20di%20%27%20%2B%20messaggi.length%20%2B%20%27%3A%20non%20chiudere%20la%20pagina%27%3B%0A%20%20%20%20try%20%7B%0A%20%20%20%20%20%20const%20url%20%3D%20new%20URL(messaggi%5Bi%5D.href)%3B%0A%20%20%20%20%20%20url.searchParams.set(%27id%27%2C%20messaggi%5Bi%5D.dataset.msgId)%3B%0A%20%20%20%20%20%20url.searchParams.set(%27action%27%2C%20%27delete%27)%3B%0A%20%20%20%20%20%20const%20risposta%20%3D%20await%20fetch(url%2C%20%7B%20headers%3A%20%7B%20%27X-Requested-With%27%3A%20%27XMLHttpRequest%27%20%7D%20%7D)%3B%0A%20%20%20%20%20%20if%20(!risposta.ok)%20falliti%2B%2B%3B%0A%20%20%20%20%7D%20catch%20(errore)%20%7B%0A%20%20%20%20%20%20falliti%2B%2B%3B%0A%20%20%20%20%7D%0A%20%20%7D%0A%0A%20%20if%20(falliti)%20alert(%27Eliminazioni%20non%20riuscite%3A%20%27%20%2B%20falliti%20%2B%20%27.%20Ricarica%20la%20pagina%20e%20riprova.%27)%3B%0A%20%20location.reload()%3B%0A%7D)()">Svuota segreteria</a></div>
+<p>Non riesci a trascinarlo? <button type="button" id="copia">Copia il codice</button>, poi crea un segnalibro qualsiasi, modificalo e incolla il codice al posto dell'indirizzo.</p>
+
+<h2>Uso</h2>
+<ol>
+  <li>Apri la <a href="https://www.iliad.it/account/segreteria-telefonica">segreteria sul sito Iliad</a> ed entra nel tuo account.</li>
+  <li>Clicca «Svuota segreteria» nella barra dei segnalibri e conferma.</li>
+  <li>Aspetta: in alto vedi a che punto è, e alla fine la pagina si ricarica.</li>
+</ol>
+<p><strong>I messaggi eliminati non si possono recuperare.</strong></p>
+
+<h2>In alternativa: un pulsante sulla pagina</h2>
+<p>Se usi Tampermonkey, Violentmonkey o Greasemonkey, <a href="https://raw.githubusercontent.com/andreasciamanna/iliad-svuota-segreteria/main/iliad-svuota-segreteria.user.js">installa lo userscript</a>.</p>
+
+<p><small>Progetto indipendente, non collegato a Iliad. <a href="https://github.com/andreasciamanna/iliad-svuota-segreteria">Codice sorgente</a>.</small></p>
+<script>
+  const link = document.getElementById('segnalibro');
+  link.addEventListener('click', (evento) => {
+    evento.preventDefault();
+    alert('Non cliccarlo qui: trascinalo sulla barra dei segnalibri.');
+  });
+  document.getElementById('copia').addEventListener('click', async (evento) => {
+    await navigator.clipboard.writeText(link.getAttribute('href'));
+    evento.target.textContent = 'Copiato';
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iliad: svuota segreteria</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 18px/1.6 system-ui, sans-serif; max-width: 38rem; margin: 3rem auto; padding: 0 1.2rem; }
+  h1 { line-height: 1.2; }
+  .pulsante { display: inline-block; background: #c00; color: #fff; padding: 14px 24px; border-radius: 8px; font-weight: 700; text-decoration: none; cursor: grab; }
+  .riquadro { text-align: center; border: 2px dashed currentColor; border-radius: 12px; padding: 2rem 1rem; margin: 1.5rem 0; }
+  button { font: inherit; padding: 6px 14px; cursor: pointer; }
+  kbd { border: 1px solid; border-radius: 4px; padding: 0 .35em; font-size: .9em; }
+  small { opacity: .75; }
+</style>
+</head>
+<body>
+<h1>Svuota la segreteria Iliad con un clic</h1>
+<p>Il sito di Iliad fa eliminare i messaggi uno alla volta. Questo segnalibro li elimina tutti, dopo averti chiesto conferma.</p>
+
+<h2>Installazione (dal computer)</h2>
+<ol>
+  <li>Se non vedi la barra dei segnalibri, premi <kbd>Ctrl</kbd>+<kbd>Maiusc</kbd>+<kbd>B</kbd> (sul Mac <kbd>⌘</kbd>+<kbd>Maiusc</kbd>+<kbd>B</kbd>). Vale per Chrome, Edge, Brave e Firefox.</li>
+  <li><strong>Trascina</strong> il pulsante rosso qui sotto sulla barra dei segnalibri. Non cliccarlo: trascinalo.</li>
+</ol>
+<div class="riquadro"><a class="pulsante" id="segnalibro" href="{{SEGNALIBRO}}">Svuota segreteria</a></div>
+<p>Non riesci a trascinarlo? <button type="button" id="copia">Copia il codice</button>, poi crea un segnalibro qualsiasi, modificalo e incolla il codice al posto dell'indirizzo.</p>
+
+<h2>Uso</h2>
+<ol>
+  <li>Apri la <a href="https://www.iliad.it/account/segreteria-telefonica">segreteria sul sito Iliad</a> ed entra nel tuo account.</li>
+  <li>Clicca «Svuota segreteria» nella barra dei segnalibri e conferma.</li>
+  <li>Aspetta: in alto vedi a che punto è, e alla fine la pagina si ricarica.</li>
+</ol>
+<p><strong>I messaggi eliminati non si possono recuperare.</strong></p>
+
+<h2>In alternativa: un pulsante sulla pagina</h2>
+<p>Se usi Tampermonkey, Violentmonkey o Greasemonkey, <a href="{{URL_SCRIPT}}">installa lo userscript</a>.</p>
+
+<p><small>Progetto indipendente, non collegato a Iliad. <a href="https://github.com/andreasciamanna/iliad-svuota-segreteria">Codice sorgente</a>.</small></p>
+<script>
+  const link = document.getElementById('segnalibro');
+  link.addEventListener('click', (evento) => {
+    evento.preventDefault();
+    alert('Non cliccarlo qui: trascinalo sulla barra dei segnalibri.');
+  });
+  document.getElementById('copia').addEventListener('click', async (evento) => {
+    await navigator.clipboard.writeText(link.getAttribute('href'));
+    evento.target.textContent = 'Copiato';
+  });
+</script>
+</body>
+</html>
